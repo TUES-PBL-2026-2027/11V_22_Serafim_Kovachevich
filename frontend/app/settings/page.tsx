@@ -1,0 +1,5 @@
+ "use client";
+import { useState } from "react";
+import SiteLayout from "@/components/SiteLayout";
+import PageHeader from "@/components/PageHeader";
+export default function SettingsPage(){const [saved,setSaved]=useState(false);return <SiteLayout><main className="container-page max-w-3xl py-12"><PageHeader eyebrow="YOUR ACCOUNT" title="Settings" description="Manage your public profile and account preferences."/><form onSubmit={e=>{e.preventDefault();setSaved(true)}} className="panel space-y-5 p-6"><label className="block text-sm font-semibold">Display name<input className="field mt-2" placeholder="Your display name"/></label><label className="block text-sm font-semibold">Bio<textarea className="field mt-2 min-h-28" placeholder="Tell the community about yourself."/></label><label className="block text-sm font-semibold">Website<input className="field mt-2" placeholder="https://your-portfolio.example"/></label><button className="btn-primary">Save changes</button>{saved&&<p role="status" className="text-sm text-green-300">UI preview: connect the profile update endpoint to save these changes.</p>}</form></main></SiteLayout>}

@@ -1,0 +1,8 @@
+import SiteLayout from "@/components/SiteLayout";
+import { competitions } from "@/lib/mock-data";
+import Link from "next/link";
+export function generateStaticParams() { return competitions.map(c=>({id:String(c.id)})); }
+export default async function CompetitionDetails({params}:{params:Promise<{id:string}>}) {
+  const {id}=await params; const item=competitions.find(c=>String(c.id)===id)||competitions[0];
+  return <SiteLayout><main className="container-page py-12"><Link href="/competitions" className="text-sm text-muted">← All competitions</Link><div className="mt-6 overflow-hidden rounded-2xl border border-border"><img src={item.image} alt="" className="h-64 w-full object-cover sm:h-80"/><div className="p-7 sm:p-10"><p className="eyebrow">{item.type.replace("_"," ")}</p><h1 className="mt-2 text-4xl font-black">{item.name}</h1><p className="mt-4 max-w-2xl leading-7 text-muted">{item.description}</p><div className="mt-8 grid gap-4 sm:grid-cols-3"><div className="panel p-4"><p className="text-xs text-muted">Participants</p><p className="mt-1 text-2xl font-black">{item.participants}</p></div><div className="panel p-4"><p className="text-xs text-muted">Starts</p><p className="mt-1 font-bold">{item.startDate}</p></div><div className="panel p-4"><p className="text-xs text-muted">Ends</p><p className="mt-1 font-bold">{item.endDate}</p></div></div><button className="btn-primary mt-8">Register to participate</button><p className="mt-5 text-xs text-muted">Demo detail: connect participants, rules, submissions, evaluation criteria and tournament matches to your Spring Boot API.</p></div></div></main></SiteLayout>;
+}
