@@ -19,18 +19,15 @@ public class GameController {
     private final UserRepository users;
     private final TeamMemberRepository members;
 
-    public GameController(GameRepository games, GameBuildRepository builds,
-                          UserRepository users, TeamMemberRepository members) {
+    public GameController(GameRepository games, GameBuildRepository builds, UserRepository users, TeamMemberRepository members) {
         this.games = games;
         this.builds = builds;
         this.users = users;
         this.members = members;
     }
 
-    public record NewGame(@NotBlank @Size(max = 150) String title, String description,
-                          @PositiveOrZero BigDecimal price, Long teamId) {}
-    public record NewBuild(@NotBlank @Size(max = 30) String version,
-                           @NotBlank String fileUrl, String changelog) {}
+    public record NewGame(@NotBlank @Size(max = 150) String title, String description, @PositiveOrZero BigDecimal price, Long teamId) {}
+    public record NewBuild(@NotBlank @Size(max = 30) String version, @NotBlank String fileUrl, String changelog) {}
 
     @GetMapping
     public List<Game> search(@RequestParam(name = "q", defaultValue = "") String q) {
@@ -55,8 +52,7 @@ public class GameController {
 
     @PostMapping("/{id}/builds")
     @ResponseStatus(HttpStatus.CREATED)
-    public GameBuild addBuild(@PathVariable("id") Long id, @Valid @RequestBody NewBuild r,
-                              Authentication auth) {
+    public GameBuild addBuild(@PathVariable("id") Long id, @Valid @RequestBody NewBuild r, Authentication auth) {
         Long userId = userId(auth);
         Game game = games.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such game"));

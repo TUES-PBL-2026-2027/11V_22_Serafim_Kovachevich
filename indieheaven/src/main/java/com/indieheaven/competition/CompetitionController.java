@@ -20,8 +20,7 @@ public class CompetitionController {
     private final UserRepository users;
     private final TeamRepository teams;
 
-    public CompetitionController(CompetitionRepository competitions, ParticipantRepository participants,
-                                 UserRepository users, TeamRepository teams) {
+    public CompetitionController(CompetitionRepository competitions, ParticipantRepository participants, UserRepository users, TeamRepository teams) {
         this.competitions = competitions;
         this.participants = participants;
         this.users = users;
