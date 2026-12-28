@@ -18,7 +18,7 @@ public class TeamService {
         this.users = users;
     }
 
-    @Transactional // both saves happen, or neither
+    @Transactional
     public Team create(String username, String name, String description) {
         if (teams.existsByName(name)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Name is taken");

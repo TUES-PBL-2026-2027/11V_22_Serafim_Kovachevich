@@ -24,7 +24,7 @@ public class TeamController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Team create(@Valid @RequestBody NewTeam r, Authentication auth) {
-        return service.create(auth.getName(), r.name(), r.description()); // who is logged in
+        return service.create(auth.getName(), r.name(), r.description());
     }
 
     @PostMapping("/{id}/members")
